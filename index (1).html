@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ScamRadar — raqamli himoya</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Onest:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9edff;--card:#fff;--ink:#14123a;--blue:#3b2ee8;--sun:#ffc93c;--coral:#ff5d47;--mint:#4fe0a6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.5 Onest,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:16px 16px 96px}
+h1,h2,h3,.big{font-family:'Chakra Petch',system-ui,sans-serif;line-height:1.2}
+h1{font-size:clamp(26px,5vw,52px)}h2{font-size:clamp(22px,3vw,32px);margin:8px 0 16px}h3{font-size:15px;margin-bottom:6px}
+a{color:inherit;text-decoration:none}
+nav{position:fixed;z-index:5;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;background:var(--ink);border-radius:22px;padding:6px}
+nav a{flex:1;text-align:center;color:#fff;font-size:11px;padding:6px 2px;border-radius:16px}
+nav a i{display:block;font-style:normal;font-size:19px}
+nav a.on{background:var(--sun);color:var(--ink)}
+.logo{display:none}
+main{max-width:1100px;margin:auto}
+section{display:none}section.on{display:block}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{background:var(--card);border-radius:22px;padding:20px;display:block}
+.blue{background:var(--blue);color:#fff}.sun{background:var(--sun)}.coral{background:var(--coral)}.mint{background:var(--mint)}
+.bento{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.hero{grid-column:span 2;border-radius:32px 32px 120px 32px;padding:28px 24px 48px}
+.hero p{margin:12px 0 20px;max-width:46ch}
+button,.btn{font:600 15px Onest,sans-serif;border:0;border-radius:99px;padding:12px 20px;background:var(--ink);color:#fff;cursor:pointer;display:inline-block}
+.btn.y{background:var(--sun);color:var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--coral)}
+input,textarea{width:100%;font:inherit;padding:14px 16px;border:2px solid #d5d9f5;border-radius:16px;margin:10px 0;color:var(--ink);background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:#fff;color:var(--ink);padding:9px 15px}
+.chips button.on{background:var(--blue);color:#fff}
+.two{display:grid;gap:12px}
+.dial{--p:0;--c:var(--mint);width:180px;height:180px;border-radius:50%;margin:0 auto 14px;background:conic-gradient(var(--c) calc(var(--p)*1%),#e3e6fa 0);display:grid;place-items:center}
+.dial b{width:142px;height:142px;border-radius:50%;background:#fff;display:grid;place-items:center;font:700 40px 'Chakra Petch',sans-serif}
+li{margin:6px 0 0 18px}
+.bank b{display:block}.bank a{color:var(--blue);font-weight:600}
+.bar{height:14px;border-radius:9px;background:#e3e6fa;overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;width:0;transition:width .3s}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--ink);margin-top:8px;border-radius:14px}
+details{margin-top:8px}summary{font-weight:600;cursor:pointer}
+footer{margin-top:28px;font-size:13px;text-align:center}
+@media(min-width:860px){
+body{padding:28px 28px 28px 148px}
+nav{top:16px;bottom:16px;left:16px;right:auto;width:104px;flex-direction:column;justify-content:center;gap:6px}
+nav a{flex:0;padding:10px 4px;font-size:12px}
+.logo{display:block;color:var(--sun);font:700 16px 'Chakra Petch',sans-serif;text-align:center;margin-bottom:auto;padding-top:14px}
+nav .end{margin-bottom:auto}
+.bento{grid-template-columns:repeat(4,1fr)}
+.hero{grid-row:span 2;padding:44px 40px}
+.two{grid-template-columns:1.3fr 1fr}
+}
+
+:root{--bg:#050d1c;--card:#0c1a33;--ink:#e6f4ff;--line:#1d3b66;--acc:#22d3ee;--sun:#ffb020;--coral:#ff4d6d;--mint:#2ee6a0;--blue:#22d3ee;color-scheme:dark}
+:root[data-theme=light]{--bg:#eef5fb;--card:#fff;--ink:#0a1f3d;--line:#c3d7ea;--acc:#0369a1;--sun:#b45309;--coral:#d1123f;--mint:#047857;--blue:#0369a1;color-scheme:light}
+body{background:var(--bg) linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 44px;background-image:linear-gradient(color-mix(in srgb,var(--line) 35%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--line) 35%,transparent) 1px,transparent 1px);background-size:44px 44px;padding-top:68px}
+.card{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:4px 18px}
+.card.blue{border-color:var(--acc)}.card.sun{background:var(--card);border-top:4px solid var(--sun)}.card.coral{background:var(--card);border-top:4px solid var(--coral)}.card.mint{background:var(--card);border-top:4px solid var(--mint)}
+.card.hero{border-radius:4px 40px}.wide{grid-column:1/-1}
+button,.btn,.btn.y{background:var(--acc);color:var(--bg);border-radius:4px 12px}
+.chips button,.opt{background:var(--card);color:var(--ink);border:1px solid var(--line)}.chips button.on{background:var(--acc);color:var(--bg)}
+input,textarea,select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:4px 12px}
+select{width:100%;padding:12px;font:inherit;margin:8px 0}
+.dial{background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0)}.dial b{background:var(--card)}.bar{background:var(--line)}
+nav{background:var(--card);border:1px solid var(--line);border-radius:6px 18px}nav a{color:var(--ink);font-size:10px;border-radius:4px 10px}nav a.on{background:var(--acc);color:var(--bg)}
+.logo{color:var(--acc)}.bank a{color:var(--acc)}
+#mode{position:fixed;top:12px;right:12px;z-index:6}
+.radar{width:150px;height:150px;border-radius:50%;float:right;margin:0 0 10px 14px;border:2px solid var(--acc);background:repeating-radial-gradient(circle,transparent 0 23px,var(--line) 24px 25px);position:relative;overflow:hidden}
+.radar:after{content:"";position:absolute;inset:0;background:conic-gradient(color-mix(in srgb,var(--acc) 70%,transparent),transparent 25%);animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.radar:after{animation:none}}
+@media(max-width:520px){.radar{width:80px;height:80px}}
+label{display:block;margin-top:10px;cursor:pointer}label input{width:auto;margin:0 8px 0 0}
+output{display:block;margin:12px 0;font:600 18px monospace;word-break:break-all}
+
+body{background:var(--bg);isolation:isolate}
+body:before,body:after{content:"";position:fixed;z-index:-1;width:70vmax;height:70vmax;border-radius:50%;filter:blur(70px);opacity:.3;animation:drift 18s ease-in-out infinite alternate}
+body:before{background:#0ea5e9;top:-25vmax;left:-20vmax}body:after{background:#7c3aed;bottom:-30vmax;right:-20vmax;animation-delay:-9s}
+@keyframes drift{to{transform:translate(14vw,10vh) scale(1.15)}}
+.card,nav,#mode{background:linear-gradient(135deg,color-mix(in srgb,var(--card) 80%,transparent),color-mix(in srgb,var(--card) 45%,transparent));border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);box-shadow:inset 0 1px 1px #ffffff55,inset 0 -8px 24px #ffffff0a,0 12px 32px #0003}
+nav,#mode,.hero{-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%)}
+.card,.card.hero{border-radius:28px;position:relative;transition:translate .35s cubic-bezier(.2,.8,.2,1),border-color .35s}
+.card:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(220px circle at var(--x,-300px) var(--y,-300px),#7dd3fc30,transparent 70%)}
+a.card:hover,.bank:hover{translate:0 -5px;border-color:var(--acc)}
+nav{border-radius:30px}nav a{border-radius:22px;transition:background .35s,color .35s,scale .2s}
+button,.btn,.btn.y,.chips button,.opt{border-radius:99px;box-shadow:inset 0 1px 2px #ffffff70;transition:scale .2s,background .3s}
+.opt{border-radius:16px}button:hover,.btn:hover{scale:1.03}button:active,.btn:active,nav a:active{scale:.95}
+input,textarea,select{border-radius:18px;background:color-mix(in srgb,var(--bg) 65%,transparent)}
+.ic{width:42px;height:42px;padding:9px;border-radius:15px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;background:linear-gradient(145deg,#38bdf8,#6d28d9);box-shadow:inset 0 2px 3px #fff8,0 6px 16px #38bdf850;vertical-align:middle;margin:0 10px 8px 0}
+nav i{display:block;height:24px}nav .ic,#mode .ic{width:22px;height:22px;padding:0;margin:0;background:none;box-shadow:none;stroke:currentColor}
+#mode{color:var(--ink);text-shadow:none!important;display:flex;gap:6px;align-items:center}
+h3 .ic{display:block}
+.badge{float:right;width:46px;height:46px;border-radius:16px;display:grid;place-items:center;color:#fff;font-weight:600;background:linear-gradient(145deg,hsl(var(--h) 75% 55%),hsl(var(--h) 70% 30%));box-shadow:inset 0 2px 3px #fff7}
+.bank small{opacity:.7}
+#term{font:13px/1.7 monospace;margin-top:20px;padding:14px;border-radius:18px;background:#020817b3;color:#5eead4;min-height:130px;white-space:pre-wrap}
+.dial{transition:--p 1s ease}
+@property --p{syntax:"<number>";inherits:true;initial-value:0}
+section.on .card{animation:rise .6s cubic-bezier(.2,.8,.2,1) backwards}
+section.on .card:nth-child(2){animation-delay:.07s}section.on .card:nth-child(3){animation-delay:.14s}section.on .card:nth-child(4){animation-delay:.21s}section.on .card:nth-child(n+5){animation-delay:.28s}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.96)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+:root{--bg:#010603;--card:#06170f;--ink:#e3ffef;--line:#14452e;--acc:#2dff8e;--blue:#2dff8e}
+:root[data-theme=light]{--bg:#eef8f2;--card:#fff;--ink:#062b18;--line:#b5dcc6;--acc:#047a43;--blue:#047a43}
+body{background:var(--bg)}
+body:before{inset:0;width:auto;height:auto;border-radius:0;filter:none;opacity:.25;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/40px 40px;animation:none}
+body:after{left:0;right:0;top:0;bottom:auto;width:auto;height:140px;border-radius:0;filter:none;opacity:.12;background:linear-gradient(transparent,var(--acc));animation:scan 7s linear infinite}
+@keyframes scan{from{transform:translateY(-140px)}to{transform:translateY(100vh)}}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.45}
+:root[data-theme=light] #rain{opacity:.22}
+.ic{background:linear-gradient(145deg,#0f9d5b,#032b1a);stroke:#baffd8;box-shadow:inset 0 2px 3px #fff5,0 6px 16px #2dff8e40}
+h1,h2{text-shadow:0 0 18px color-mix(in srgb,var(--acc) 55%,transparent)}
+h2:before{content:"> ";color:var(--acc)}
+.card:before{background:radial-gradient(220px circle at var(--x,-300px) var(--y,-300px),#2dff8e26,transparent 70%)}
+#term{background:#000c;color:#2dff8e}
+.logo{font-size:13px}
+
+body:after{display:none}
+.big{font-size:22px}
+@media(min-width:860px){
+body{padding:104px 28px 28px}
+main{max-width:1240px}
+nav{top:14px;bottom:auto;left:28px;right:140px;width:auto;height:66px;flex-direction:row;align-items:center;justify-content:flex-end;gap:2px;padding:6px 10px}
+nav a{flex:0 1 76px;padding:6px 2px;font-size:11px}
+.logo{margin:0 auto 0 8px;padding:0;font-size:18px}nav .end{margin:0}
+#mode{top:25px;right:28px}
+.bento{gap:16px}
+.bento>a.card{display:flex;flex-direction:column;justify-content:space-between;min-height:190px;font-size:17px}
+.bento>a.card .big{font-size:32px}
+.bento>a.wide{grid-column:span 2;min-height:130px}
+.bento>a.wide .big{font-size:22px}
+.hero{justify-content:center}
+}
+@media(min-width:860px){#top,#know{grid-template-columns:repeat(4,1fr)}.bento>a.card{justify-content:center;gap:10px}}
+
+:root{--bg:#070a1f;--card:#131a3d;--ink:#edf1ff;--line:#2c3773;--acc:#00e5ff;--blue:#00e5ff;--vio:#8b5cf6}
+:root[data-theme=light]{--bg:#eef1fc;--card:#fff;--ink:#141b45;--line:#c5cdf0;--acc:#4f46e5;--blue:#4f46e5}
+body{background:var(--bg)}
+body:before{inset:0;opacity:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97'%3E%3Cpath d='M28 0v16L0 32v33l28 16v16M28 81l28-16V32L28 16' fill='none' stroke='%234f7cff' stroke-opacity='.22'/%3E%3C/svg%3E");-webkit-mask:radial-gradient(circle at 70% 20%,#000,#0004 75%);mask:radial-gradient(circle at 70% 20%,#000,#0004 75%)}
+body:after{display:block;width:80vmax;height:80vmax;top:-40vmax;left:auto;right:-30vmax;bottom:auto;border-radius:50%;opacity:.28;background:radial-gradient(closest-side,var(--vio),transparent);animation:drift 14s ease-in-out infinite alternate}
+h1,h2{text-shadow:none}h2:before{content:"";display:inline-block;width:6px;height:.9em;border-radius:6px;margin-right:12px;vertical-align:-.08em;background:linear-gradient(var(--acc),var(--vio))}
+.card:before{background:radial-gradient(240px circle at var(--x,-300px) var(--y,-300px),#8b5cf640,transparent 70%)}
+button,.btn,.btn.y,.chips button.on,nav a.on{background:linear-gradient(100deg,var(--acc),var(--vio));color:#fff;text-shadow:0 1px 3px #0009}
+.opt{background:var(--card);color:var(--ink);text-shadow:none}
+.ic{background:linear-gradient(145deg,#00c2ff,#7c3aed);stroke:#fff;box-shadow:inset 0 2px 3px #fff6,0 8px 20px #7c3aed55}
+.card.blue{border-color:var(--vio)}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center}
+.quick{display:flex;gap:8px;width:100%;max-width:520px;flex-wrap:wrap;justify-content:center}.quick input{flex:1 1 220px;margin:0;width:auto}
+.radar{float:none;width:220px;height:220px;margin:0 auto 20px;flex:none;box-shadow:0 0 50px #00e5ff33,inset 0 0 40px #8b5cf655}
+.radar i{position:absolute;z-index:2;font:600 11px Onest,sans-serif;font-style:normal;animation:blip 4s linear infinite}
+.radar i:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff4d8d;box-shadow:0 0 10px #ff4d8d;margin-right:4px}
+.radar i:nth-child(2){animation-delay:1.4s}.radar i:nth-child(3){animation-delay:2.7s}
+@keyframes blip{0%,100%{opacity:.35}12%{opacity:1}}
+@media(max-width:520px){.radar{width:180px;height:180px}}
+@media(min-width:860px){.hero{grid-column:1/-1;grid-row:auto;display:grid;grid-template-columns:1fr 300px;column-gap:40px;text-align:left;justify-items:start;align-content:center}
+.hero .radar{grid-column:2;grid-row:1/span 4;width:280px;height:280px;margin:0;align-self:center}.hero h1,.hero p,.hero .quick{grid-column:1;justify-content:flex-start}
+.bento>a.card{min-height:170px}}
+#lang{position:fixed;top:12px;right:128px;z-index:6;width:auto;max-width:200px;margin:0;padding:11px 12px;font:600 13px Onest,sans-serif;background:var(--card);border-radius:99px}
+@media(min-width:860px){#lang{top:25px;right:136px;max-width:160px}nav{right:308px}nav a{flex:0 1 66px}}
+
+:root[data-theme=light] body{background:radial-gradient(45vmax 45vmax at 8% 12%,#67e8f9,transparent 70%),radial-gradient(50vmax 50vmax at 92% 28%,#c4b5fd,transparent 70%),radial-gradient(45vmax 45vmax at 25% 75%,#f9a8d4,transparent 70%),radial-gradient(50vmax 50vmax at 85% 92%,#93c5fd,transparent 70%),#eef2ff;background-attachment:fixed}
+:root[data-theme=light] .card,:root[data-theme=light] nav,:root[data-theme=light] #mode,:root[data-theme=light] #lang,:root[data-theme=light] .chips button:not(.on),:root[data-theme=light] .opt{background:linear-gradient(135deg,#ffffff99,#ffffff40);border:1px solid #ffffffd9;-webkit-backdrop-filter:blur(18px) saturate(190%);backdrop-filter:blur(18px) saturate(190%);box-shadow:inset 0 1px 1px #fff,inset 0 -10px 24px #ffffff55,inset 1px 0 2px #ffffffaa,0 14px 34px #4f46e526}
+:root[data-theme=light] .card.coral{border-top:4px solid var(--coral)}:root[data-theme=light] .card.sun{border-top:4px solid var(--sun)}:root[data-theme=light] .card.mint{border-top:4px solid var(--mint)}
+:root[data-theme=light] input,:root[data-theme=light] textarea,:root[data-theme=light] select:not(#lang){background:#ffffff80;border-color:#fff;box-shadow:inset 0 2px 6px #4f46e51f}
+:root[data-theme=light] .radar{background-color:#ffffff55}:root[data-theme=light] .radar i{color:var(--ink)}
+
+:root[data-theme=light]{--bg:#dcebf2;--ink:#04202e;--line:#8fbfd0;--acc:#006b8f;--blue:#006b8f;--vio:#1d4ed8}
+:root[data-theme=light] body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%230891b2' stroke-opacity='.3'%3E%3Cpath d='M0 30h40l20 20h50M110 50V0M20 160v-50l25-25h35v40h50l30-30M130 160v-20'/%3E%3Ccircle cx='114' cy='50' r='4'/%3E%3Ccircle cx='80' cy='125' r='4'/%3E%3Ccircle cx='130' cy='136' r='4'/%3E%3C/svg%3E"),radial-gradient(60vmax 50vmax at 90% 0,#22d3ee66,transparent 70%),radial-gradient(60vmax 50vmax at 0 90%,#3b82f64d,transparent 70%),#dcebf2;background-attachment:fixed}
+:root[data-theme=light] .card,:root[data-theme=light] nav{background:linear-gradient(135deg,#ffffffa6,#cff4fc4d);border-color:#0891b255;box-shadow:inset 0 1px 1px #fff,0 0 0 1px #ffffff80,0 12px 30px #0e749026}
+:root[data-theme=light] .ic{background:linear-gradient(145deg,#06283d,#0e7490);stroke:#67e8f9;box-shadow:inset 0 1px 2px #fff5,0 6px 16px #0891b255}
+:root[data-theme=light] button:not(#mode):not(.opt),:root[data-theme=light] .btn,:root[data-theme=light] nav a.on{background:linear-gradient(100deg,#06283d,#0e7490);color:#cffafe}
+:root[data-theme=light] .chips button:not(.on){background:#ffffff99;color:var(--ink);text-shadow:none}
+:root[data-theme=light] .radar{background-color:#06283d;border-color:#22d3ee;box-shadow:0 0 34px #06b6d466}:root[data-theme=light] .radar i{color:#cffafe}
+h1,h2,h3,.big,nav a,.logo{font-family:ui-monospace,'Chakra Petch',monospace;letter-spacing:-.02em}
+nav a{letter-spacing:-.04em}
+.card,.card.hero{border-radius:14px}
+.card:after{content:"";position:absolute;inset:7px;pointer-events:none;opacity:.8;--c:linear-gradient(var(--acc),var(--acc));background:var(--c) 0 0/18px 2px,var(--c) 0 0/2px 18px,var(--c) 100% 0/18px 2px,var(--c) 100% 0/2px 18px,var(--c) 0 100%/18px 2px,var(--c) 0 100%/2px 18px,var(--c) 100% 100%/18px 2px,var(--c) 100% 100%/2px 18px;background-repeat:no-repeat}
+:root[data-theme] nav .ic,:root[data-theme] #mode .ic{background:none;box-shadow:none;stroke:currentColor}
+nav.card:after,nav:after{content:none}
+
+:root[data-theme=dark]{--bg:#000400;--card:#04140a;--ink:#d8ffe6;--line:#135c30;--acc:#39ff88;--blue:#39ff88;--vio:#0fbf5f}
+:root[data-theme=dark] body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%2339ff88' stroke-opacity='.16'%3E%3Cpath d='M0 30h40l20 20h50M110 50V0M20 160v-50l25-25h35v40h50l30-30M130 160v-20'/%3E%3Ccircle cx='114' cy='50' r='4'/%3E%3Ccircle cx='80' cy='125' r='4'/%3E%3C/svg%3E"),radial-gradient(60vmax 50vmax at 100% 0,#0fbf5f30,transparent 70%),#000400}
+:root[data-theme=dark] body:before,:root[data-theme=dark] body:after{display:none}
+:root[data-theme=dark] .card,:root[data-theme=dark] nav{border-color:#39ff8855;box-shadow:inset 0 1px 1px #ffffff30,0 0 22px #39ff881f}
+:root[data-theme=dark] button:not(#mode):not(.opt),:root[data-theme=dark] .btn,:root[data-theme=dark] nav a.on,:root[data-theme=dark] .chips button.on{background:#39ff88;color:#001a09;text-shadow:none}
+:root[data-theme=dark] .chips button:not(.on){background:#04140a;color:var(--ink);text-shadow:none}
+:root[data-theme=dark] .ic{background:linear-gradient(145deg,#063d1d,#010d06);stroke:#39ff88;box-shadow:inset 0 0 0 1px #39ff8866,0 0 16px #39ff8840}
+:root[data-theme=dark] .radar{box-shadow:0 0 45px #39ff8855,inset 0 0 40px #39ff8833}
+:root[data-theme=dark] h1,:root[data-theme=dark] h2{text-shadow:0 0 16px #39ff8888}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.35}
+:root[data-theme=light] #rain{display:none}
+:root[data-theme=dark] .card.coral{border-top-color:var(--coral)}:root[data-theme=dark] .card.sun{border-top-color:var(--sun)}
+
+*{-webkit-tap-highlight-color:transparent}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
+button,nav a,.card,label{-webkit-user-select:none;user-select:none}
+.bank,.card p,#why,#gout{-webkit-user-select:text;user-select:text}
+select.hide{display:none}
+.dd{position:relative}
+#lang+.dd{position:fixed;top:12px;right:128px;z-index:20}
+.dd>button{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card)!important;color:var(--ink)!important;text-shadow:none!important;border:1px solid var(--line);font-size:13px}
+select#kind+.dd>button{width:100%;margin:8px 0}
+.dd>button:after{content:"";width:7px;height:7px;border:solid var(--acc);border-width:0 2px 2px 0;rotate:45deg;margin-top:-3px}
+.menu{display:none;position:absolute;right:0;top:calc(100% + 8px);width:max-content;min-width:100%;max-width:82vw;padding:8px;border-radius:14px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--acc);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 18px 50px #0007,0 0 24px color-mix(in srgb,var(--acc) 35%,transparent);z-index:30}
+.dd.open .menu{display:block;animation:pop .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+.menu button{display:block!important;width:100%;text-align:left;background:transparent!important;color:var(--ink)!important;text-shadow:none!important;box-shadow:none;border-radius:9px;margin:2px 0;font:600 14px ui-monospace,monospace;padding:13px 14px}
+.menu button.sel{background:color-mix(in srgb,var(--acc) 20%,transparent)!important;box-shadow:inset 3px 0 0 var(--acc)}
+.card:has(.dd.open){z-index:8}
+@media(min-width:860px){#lang+.dd{top:25px;right:136px}}
+.who{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.ava{width:120px;height:120px;flex:none;border-radius:50%;display:grid;place-items:center;font:700 32px 'Chakra Petch',sans-serif;border:3px solid var(--blue);box-shadow:0 0 24px var(--blue)}
+.sk{display:block;margin-top:10px}.sk meter{display:block;width:100%;height:12px}
+#viz summary{cursor:pointer;padding:8px 0}#viz iframe{width:100%;height:70vh;border:2px solid var(--blue);border-radius:18px;margin-top:8px}
+.soc{display:inline-block;border:1px solid var(--blue);border-radius:99px;padding:4px 12px;margin:8px 6px 0 0;font-size:13px}
+@media (max-width:700px){section{scroll-margin-top:200px}}
+.chips button:not(.on){background:transparent!important;color:var(--ink)!important;border:1px solid var(--blue)!important;box-shadow:none!important;text-shadow:none!important}
+</style>
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("scamradar-t")||"dark")}catch(e){}</script>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<select id="lang" aria-label="Til"><option value="new">Til: Özbek (yangi)</option><option value="old">Til: O‘zbek (eski)</option><option value="kr">Тил: Ўзбек (кирилл)</option><option value="ru">Язык: Русский</option><option value="en">Language: English</option></select>
+<button id="mode"></button>
+<nav>
+<span class="logo">ScamRadar</span>
+<a href="#bosh"><i data-i="home"></i>Bosh</a>
+<a href="#tekshir"><i data-i="scan"></i>Tekshir</a>
+<a href="#banklar"><i data-i="bank"></i>Banklar</a>
+<a href="#parol"><i data-i="key"></i>Parol</a>
+<a href="#test"><i data-i="target"></i>Test</a>
+<a href="#lab"><i data-i="flask"></i>Lab</a>
+<a href="#creator"><i data-i="user"></i>Muallif</a>
+<a href="#bilim" class="end"><i data-i="book"></i>Bilim</a>
+</nav>
+<main>
+<section id="bosh">
+<div class="bento">
+<div class="card blue hero"><div class="radar" aria-hidden="true"><i style="left:22%;top:30%">Phishing</i><i style="left:56%;top:62%">Smishing</i><i style="left:52%;top:18%">Vishing</i></div><h1>ScamRadar firibgardan oldin turadi</h1><p><b>Detect. Verify. Stay Safe</b></p><p>Shubhali xabar, havola, email va parolni bir necha soniyada tekshiring. Tahlil brauzeringizning o‘zida bajariladi.</p><div class="quick"><input id="qs" placeholder="Xabar yoki havolani shu yerga joylang" aria-label="Tezkor tekshiruv"><button id="qb">Skanerlash</button></div></div>
+<a class="card coral" href="#sos"><div class="big"><i data-i="alert"></i>SOS</div>Aldanib qoldim, nima qilay?</a>
+<a class="card sun" href="#banklar"><i data-i="bank"></i><div class="big" id="cnt"></div>bankning sayti va raqami</a>
+<a class="card mint" href="#test"><i data-i="target"></i><div class="big">10 savol</div>Kiber bilimingizni sinang</a>
+<a class="card" href="#parol"><div class="big"><i data-i="lock"></i></div>Parolingiz qanchalik kuchli?</a>
+<a class="card wide" href="#creator"><div class="big"><i data-i="user"></i>Yaratuvchi haqida</div>Izzatbek Xamdamov va uning vizitkasi</a>
+<a class="card wide" href="#about"><div class="big">Loyiha haqida</div>ScamRadar nima va kim yaratgan</a>
+<a class="card wide" href="#lab"><div class="big"><i data-i="flask"></i>Kiber laboratoriya</div>Parol yaratish, qo‘ng‘iroq trenajyori, himoya auditi va ariza matni</a>
+</div>
+<h2 style="margin-top:28px">Radardagi tahdidlar</h2><div class="grid" id="top"></div>
+<h2 style="margin-top:28px">Skanerlash tarixi</h2><div class="grid" id="hist"></div><p style="margin-top:12px"><button id="clr">Tarixni tozalash</button></p>
+</section>
+
+<section id="tekshir">
+<h2>Skaner: nimadan shubhalanyapsiz?</h2>
+<div class="chips" id="tabs"></div>
+<div class="two" style="margin-top:12px">
+<div class="card"><textarea id="txt" rows="6" aria-label="Tekshiriladigan matn"></textarea><button id="go">Skanerlash</button> <button id="demo" class="btn y">Misol ko‘rsat</button></div>
+<div class="card" aria-live="polite"><div class="dial" id="dial"><b id="score">?</b></div><h3 id="verdict">Natija shu yerda chiqadi</h3><ul id="why"></ul><p><small>Past ball xavfsizlik kafolati emas.</small></p><button id="share">Yaqinlarni ogohlantirish</button> <p id="smsg" role="status"></p></div>
+</div>
+</section>
+
+<section id="banklar">
+<h2>Bank rekvizitlari ma’lumotnomasi</h2>
+<input id="q" placeholder="Bank nomi yoki domeni" aria-label="Bank qidirish">
+<div class="chips" id="cats"></div>
+<div class="grid" id="banks" style="margin-top:12px"></div>
+</section>
+
+<section id="parol">
+<h2>Parolingiz buzib bo‘lmasmi?</h2>
+<div class="card"><input id="pw" type="password" placeholder="Parolni kiriting" aria-label="Parol"><button id="eye">Ko‘rsatish</button><p style="margin:14px 0 8px">Yozganingiz qurilmangizdan tashqariga chiqmaydi.</p><div class="bar"><i id="pbar"></i></div><div id="rules"></div></div>
+</section>
+
+<section id="test"><h2>O‘zingizni sinovdan o‘tkazing</h2><div class="card" id="quiz"></div></section>
+
+<section id="lab">
+<h2>Kiber laboratoriya</h2>
+<div class="grid">
+<div class="card"><h3>Parol generatori</h3><output id="gout">Tugmani bosing</output><button id="gen">Yaratish</button> <button id="copy">Nusxalash</button></div>
+<div class="card"><h3>Qo‘ng‘iroq trenajyori</h3><p id="call"></p><div id="ans"></div></div>
+<div class="card"><h3>Haqiqiymi yoki soxta?</h3><p>Manzilga diqqat bilan qarang.</p><p><output id="dom"></output></p><button id="real">Haqiqiy</button> <button id="fake">Soxta</button><p id="gres" role="status"></p><p id="gsc"></p></div>
+<div class="card"><h3>Oilaviy maxfiy so‘z</h3><p>Yaqiningiz nomidan shoshilinch pul so‘rashsa, oldindan kelishilgan maxfiy so‘zni so‘rang.</p><p>Ovoz va video ham soxta bo‘lishi mumkin. Maxfiy so‘zni chatda yozmang.</p></div>
+<div class="card"><h3>Himoya auditi</h3><div id="audit"></div><p id="ares"></p></div>
+<div class="card"><h3>Ariza matni</h3><select id="kind" aria-label="Holat turi"><option>Kartamdan pul yechildi</option><option>Akkauntim o‘g‘irlandi</option><option>Soxta saytga ma’lumot kiritdim</option></select><input id="when" placeholder="Qachon bo‘ldi?" aria-label="Sana"><button id="mk">Matn tayyorlash</button><textarea id="rep" rows="6" aria-label="Ariza"></textarea></div>
+</div>
+</section>
+
+<section id="about">
+<h2>Loyiha haqida</h2>
+<div class="grid">
+<div class="card"><h3>ScamRadar nima?</h3>Shubhali xabar, havola va emaildagi firibgarlik belgilarini aniqlashga yordam beradigan raqamli xavfsizlik platformasi.</div>
+<div class="card"><h3>Maqsad</h3>Har bir foydalanuvchi bosishdan oldin tekshirishni odat qilsin.</div>
+<div class="card"><h3>Maxfiylik</h3>Matn va parollar serverga yuborilmaydi, tahlil brauzerda bajariladi.</div>
+<div class="card"><h3>Cheklov</h3>Natija taxminiy. Shubha qolsa, tashkilotning rasmiy kanaliga murojaat qiling.</div>
+<div class="card"><h3>Muallif</h3><a href="#creator"><b>IzzX4CKER</b> (Izzatbek Xamdamov), batafsil</a></div>
+</div>
+</section>
+
+<section id="creator">
+<h2>Yaratuvchi haqida</h2>
+<div class="card who"><svg class="ava" viewBox="0 0 120 120" role="img" aria-label="Xaker avatari">
+<rect width="120" height="120" fill="#020b06"/>
+<g stroke="#39ff88" stroke-width="3" stroke-dasharray="3 6 7 4" opacity=".35"><path d="M12 0v80M24 14v60M97 6v70M109 0v90M84 0v24M37 0v18"/></g>
+<path d="M14 120c2-22 14-30 28-35C32 74 30 58 33 44 37 24 48 14 60 14s23 10 27 30c3 14 1 30-9 41 14 5 26 13 28 35z" fill="#0d2a1b" stroke="#39ff88" stroke-width="2"/>
+<path d="M60 27c-13 0-21 11-21 27 0 18 11 31 21 31s21-13 21-31c0-16-8-27-21-27z" fill="#000"/>
+<path d="M44 52l13 4-2 5-10-2zM76 52l-13 4 2 5 10-2z" fill="#39ff88"/>
+<path d="M52 72h16" stroke="#39ff88" stroke-width="2" stroke-dasharray="3 2"/>
+<rect x="34" y="92" width="52" height="28" rx="3" fill="#06170f" stroke="#39ff88" stroke-width="2"/>
+<text x="60" y="111" fill="#39ff88" font-family="monospace" font-size="14" text-anchor="middle">&gt;_</text>
+</svg><div><h3>Izzatbek Xamdamov</h3><p><b>IzzX4CKER</b>, ScamRadar yaratuvchisi</p><p>Qarshi davlat universiteti, Iqtisodiyot (3-kurs). Qarshi, O‘zbekiston.</p></div></div>
+<div class="grid" style="margin-top:12px">
+<div class="card"><h3>Dasturlash ko‘nikmalari</h3>
+<label class="sk">HTML5 95%<meter max="100" value="95"></meter></label><label class="sk">CSS3 90%<meter max="100" value="90"></meter></label><label class="sk">JavaScript ES6+ 80%<meter max="100" value="80"></meter></label><label class="sk">Canvas API 75%<meter max="100" value="75"></meter></label><label class="sk">SVG Filter FX 70%<meter max="100" value="70"></meter></label></div>
+<div class="card"><h3>Loyihalar</h3><p><b>ScamRadar</b>: firibgarlikdan raqamli himoya.</p><p style="margin:10px 0"><b>Moliya Sessiya Test Platformasi</b></p><a class="btn" href="https://izzatbekxamdamov06-collab.github.io/MOLIYA-SESSIYA-TEST/" target="_blank" rel="noopener">Test platformasini ochish</a></div>
+<div class="card"><h3>Aloqa</h3><p><a class="btn" href="https://t.me/EcoCourse2" target="_blank" rel="noopener">Telegram: @EcoCourse2</a></p><p style="margin-top:10px"><a class="btn y" href="tel:+998906770656">+998 90 677-06-56</a></p></div>
+</div>
+<div class="card" style="margin-top:12px"><h3>Shaxsiy vizitka saytim</h3><p><a class="btn y" href="https://izzatbekxamdamov06-collab.github.io/vizitka/" target="_blank" rel="noopener">Vizitkani to‘liq ochish</a></p>
+<details id="viz" style="margin-top:12px"><summary>Shu yerning o‘zida ko‘rish</summary><iframe title="Izzatbek Xamdamov vizitkasi" data-src="https://izzatbekxamdamov06-collab.github.io/vizitka/"></iframe></details></div>
+</section>
+
+<section id="sos">
+<h2>Shoshilinch yordam: hozir nima qilish kerak</h2>
+<div class="grid" id="sosg"></div>
+</section>
+
+<section id="bilim">
+<h2>Bilim</h2><div class="chips" id="btabs" style="margin-bottom:14px"></div>
+<h2>Firibgarlar qanday ishlaydi</h2><div class="grid" id="know"></div>
+<h2 style="margin-top:24px">Ko‘p uchraydigan holatlar</h2><div class="grid"><div class="card"><h3>Telegramdagi “bu rasm seniki” xabari</h3>Tanishingiz nomidan havola yoki fayl keladi. Ochmang, tanishingizga qo‘ng‘iroq qiling.</div><div class="card"><h3>Soxta ovoz berish</h3>Havola Telegram kodingizni so‘raydi. Kodni kiritsangiz, akkauntingizni yo‘qotasiz.</div><div class="card"><h3>Xaridorman, pul o‘tkazaman</h3>E’loningizga yozgan odam pul olish uchun karta muddati va SMS kodni so‘raydi. Bermang.</div></div>
+<h2 style="margin-top:24px">APK va ruxsatlar</h2><div class="grid"><div class="card"><h3>SMS o‘qish ruxsati</h3>Ilova bankdan kelgan kodlarni ko‘rishi mumkin. Notanish ilovaga bu ruxsatni bermang.</div><div class="card"><h3>Maxsus imkoniyatlar (Accessibility)</h3>Bu ruxsat ilovaga ekranni ko‘rish va sizning o‘rningizga tugma bosish imkonini beradi.</div><div class="card"><h3>Notanish APK fayl</h3>Chatda kelgan APK faylni o‘rnatmang. Ilovani faqat rasmiy do‘kondan oling.</div><div class="card"><h3>O‘rnatib qo‘ygan bo‘lsangiz</h3>Internetni o‘chiring, boshqa telefondan bankka qo‘ng‘iroq qiling, ilovani o‘chiring va parollarni almashtiring. Shubha qolsa, mutaxassisga ko‘rsating.</div></div>
+<h2 style="margin-top:24px">Kundalik kiber odatlar</h2><div class="grid" id="law"></div>
+<h2 style="margin-top:24px">Sizni qiziqtirishi mumkin</h2>
+<div class="card">
+<details><summary>Skaner nimaga qarab baho beradi?</summary>Matndagi bosim, pul yoki maxfiy ma’lumot so‘rovi va manzilning tuzilishiga.</details>
+<details><summary>Yozganlarimni kimdir ko‘radimi?</summary>Yo‘q. Tahlil telefoningiz yoki kompyuteringizning o‘zida ishlaydi.</details>
+<details><summary>Qulf belgisi bor saytga ishonsam bo‘ladimi?</summary>Faqat qulfga qarab emas. Manzilni harfma-harf o‘qing.</details>
+<details><summary>Ball past chiqsa-chi?</summary>Bu kafolat emas. Ikkilansangiz, tashkilotga o‘zingiz qo‘ng‘iroq qiling.</details>
+</div>
+</section>
+<footer>© 2026 ScamRadar. <b>IzzX4CKER</b> tomonidan yaratilgan.</footer>
+</main>
+<script>
+var I={user:"M12 3a4 4 0 100 8 4 4 0 000-8M4 21c0-4 4-7 8-7s8 3 8 7",home:"M3 11l9-8 9 8M5 10v10h14V10",scan:"M11 4a7 7 0 100 14 7 7 0 000-14M20 20l-4-4",bank:"M3 9l9-5 9 5M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18",key:"M8 11a4 4 0 100 8 4 4 0 000-8M11 12l9-9M16 7l3 3",target:"M12 3a9 9 0 100 18 9 9 0 000-18M12 8a4 4 0 100 8 4 4 0 000-8",book:"M4 5c3-1 6 0 8 2 2-2 5-3 8-2v13c-3-1-6 0-8 2-2-2-5-3-8-2zM12 7v13",flask:"M9 3h6M10 3v6l-5 10q0 2 2 2h10q2 0 2-2L14 9V3M8 15h8",alert:"M12 3l10 18H2zM12 10v5M12 18v.1",lock:"M5 11h14v10H5zM8 11V7a4 4 0 018 0v4M12 15v2",hook:"M14 3v11a5 5 0 01-10 0v-2l3 3",phone:"M7 2h10v20H7zM11 18h2",call:"M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q-1 2-3 2C10 20 4 14 3 5z",gift:"M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7C8 1 4 6 12 7c8-1 4-6 0 0",case:"M3 8h18v12H3zM9 8V4h6v4M3 13h18",chart:"M4 20h17M5 16l5-6 4 3 6-8M16 5h4v4",mind:"M12 4a7 7 0 00-4 13v3h8v-3a7 7 0 00-4-13zM12 9v5M9 11h6",sun:"M12 8a4 4 0 100 8 4 4 0 000-8M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2",moon:"M20 15A9 9 0 019 4a8 8 0 1011 11z"};
+function ic(n){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="'+I[n]+'"/></svg>'}
+[].forEach.call(document.querySelectorAll("[data-i]"),function(e){e.innerHTML=ic(e.getAttribute("data-i"))});
+</script>
+<script>
+function $(i){return document.getElementById(i)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return "&#"+c.charCodeAt(0)+";"})}
+function cards(id,list,cls){$(id).innerHTML=list.map(function(x,i){return '<div class="card '+(cls?cls[i%cls.length]:"")+'"><h3>'+x[0]+'</h3>'+x[1]+'</div>'}).join("")}
+
+/* D=davlat, X=xususiy, F=xorijiy */
+var B=("O‘zmilliybank|nbu.uz|1344|D;O‘zsanoatqurilishbank|sqb.uz|1180|D;Asakabank|asakabank.uz|1152|D;Agrobank|agrobank.uz|1216|D;Xalq banki|xb.uz|1106|D;Mikrokreditbank|mkbank.uz|1285|D;Aloqabank|aloqabank.uz|+998 71 230 77 77|D;Biznesni rivojlantirish banki|brb.uz|1254|D;Turonbank|turonbank.uz|1220|D;Ipoteka-bank|ipotekabank.uz|1233|F;Kapitalbank|kapitalbank.uz|1340|X;Uzum Bank|uzumbank.uz|+998 78 777 07 99|X;TBC Bank|tbcbank.uz|1150|F;Hamkorbank|hamkorbank.uz|1256|X;Ipak Yo‘li|ipakyulibank.uz|1296|X;InFinBank|infinbank.com|1214|X;Orient Finans|ofb.uz|+998 71 200 88 99|X;Trastbank|trustbank.uz|1287|X;Anorbank|anorbank.uz|1290|X;Tenge Bank|tengebank.uz|1245|F;KDB Bank|kdb.uz|+998 78 120 80 00|F;Ziraat Bank|ziraatbank.uz|+998 78 147 67 67|F;Asia Alliance Bank|aab.uz|1270|X;Davr Bank|davrbank.uz|1284|X;Universalbank|universalbank.uz|+998 71 200 11 10|X;Garant bank|garantbank.uz|1326|X;Hayot Bank|hayotbank.uz|1320|X;Octobank|octobank.uz|+998 71 202 33 33|X;Poytaxt Bank|poytaxtbank.uz|+998 71 214 20 00|D;Madad Invest Bank|madadinvestbank.uz|+998 71 207 07 07|X;Saderat Bank|saderatbank.uz|+998 78 120 01 41|F;Smartbank|smartbank.uz|+998 78 148 00 48|X;Apex Bank|apexbank.uz|1881|X;AVO bank|avo.uz|+998 78 888 78 87|X;Yangi Bank|yangi.uz|+998 78 777 88 87|X").split(";").map(function(s){return s.split("|")});
+$("cnt").textContent=B.length;
+var cat="";
+var TG={"nbu": "nbu_official", "sqb": "sqbuz", "agrobank": "AgrobankChannel", "ipotekabank": "ipotekabankofficial", "xb": "xalqbankinfo", "mkbank": "mikrokreditbank", "brb": "brb_uzb", "turonbank": "turonbankuz", "asakabank": "Asakabank_official", "aloqabank": "aloqabank", "poytaxtbank": "bank_poytaxt", "garantbank": "garantbankuz_official", "hamkorbank": "Hamkorbankuz", "ipakyulibank": "ipakyulibankuz", "ziraatbank": "ziraatbankuzbekistan", "trustbank": "trustbankuz", "aab": "asiaalliancebank", "kdb": "kdbuzbekistan", "universalbank": "myuniversalbank", "kapitalbank": "kapital24", "octobank": "Octobank_AJ", "davrbank": "davrbankuz", "ofb": "orientfinansbank", "infinbank": "Infin_bank_bot", "tengebank": "Tengebankuz", "tbcbank": "tbc_bank_uzb", "avo": "avouzbank", "anorbank": "anorbank", "uzumbank": "uzumbank", "smartbank": "smart_bank_uz", "apexbank": "apexbank_uzb", "hayotbank": "hayotbank_uz", "yangi": "yangibank_official"},IG={"ipotekabank":"ipotekabank.uz","anorbank":"anorbank"};
+function social(d){var k=d.split(".")[0],s="";function a(u,n){return ' <a class="soc" href="'+u+'" target="_blank" rel="noopener">'+n+'</a>'}if(TG[k])s+=a("https://t.me/"+TG[k],"Telegram");if(IG[k])s+=a("https://www.instagram.com/"+IG[k]+"/","Instagram");return s?"<p>"+s+"</p>":""}
+function banks(){var q=old($("q").value.toLowerCase());$("banks").innerHTML=B.filter(function(b){return(!cat||b[3]===cat)&&(b[0]+b[1]).toLowerCase().indexOf(q)>-1}).map(function(b){return '<div class="card bank"><span class="badge" style="--h:'+(b[1].charCodeAt(0)*47+b[1].length*23)%360+'">'+b[0].slice(0,2)+'</span><small>'+({D:"Davlat",X:"Xususiy",F:"Xorijiy"})[b[3]]+'</small><b>'+b[0]+'</b><a href="https://'+b[1]+'" target="_blank" rel="noopener">'+b[1]+'</a><br><a href="tel:'+b[2].replace(/ /g,"")+'">Qo‘ng‘iroq: '+b[2]+'</a>'+social(b[1])+'</div>'}).join("")||"Bank topilmadi. Nomini boshqacha yozib ko‘ring."}
+function chips(id,list,fn){list.forEach(function(x,i){var b=document.createElement("button");b.textContent=x[0];if(!i)b.className="on";b.onclick=function(){[].forEach.call($(id).children,function(c){c.className=""});b.className="on";fn(x,i)};$(id).appendChild(b)})}
+chips("cats",[["Barchasi",""],["Davlat","D"],["Xususiy","X"],["Xorijiy","F"]],function(x){cat=x[1];banks()});
+$("q").oninput=banks;banks();
+
+var T=[["SMS va chat","SMS yoki Telegram xabarini joylang","Kartangiz bloklandi! Zudlik bilan SMS kodni ayting"],["Sayt manzili","Havolani joylang","http://click-bonus.xyz/login"],["Bank sahifasi","Bank nomidan kelgan havolani joylang","https://nbu-uz.top/kirish"],["Pochta","Yuboruvchi email manzilini yozing","support@kapitalbank-bonus.com"],["Suhbat","U sizga nima dedi yoki nima so‘radi?","Yutuq chiqdi, oldin komissiya to‘lang"]],tab=0;
+function pick(x,i){tab=i;$("txt").placeholder=x[1];$("txt").value="";show(null)}
+chips("tabs",T,pick);pick(T[0],0);
+var R=[[/(sms|otp|tasdiqlash|смс)[\s-]*(kod|код)|cvv|pin[\s-]?kod|parol/i,40,"Maxfiy kod yoki parol tilga olingan"],[/zudlik|shoshil|darhol|bloklan|срочно|блок/i,25,"Shoshiltirish yoki qo‘rqitish bor"],[/yutuq|yutdingiz|bonus|sovg|mukofot|выигр/i,25,"Kutilmagan sovg‘a va’dasi"],[/komissiya|oldindan|pul (o.tkaz|yubor|to.la)|karta raqam/i,35,"Pul yoki karta ma’lumoti so‘ralmoqda"],[/daromad|investitsiya|ish taklif|kuniga \d/i,20,"Oson daromad taklifi"],[/\.apk/i,45,"APK fayl: telefoningizga zarar yetkazishi mumkin"],[/https?:\/\/|t\.me\//i,10,"Ichida havola bor"]];
+R.push([/код из смс|пароль|password|verification code|смс код/i,40,"Maxfiy kod yoki parol tilga olingan"],[/urgent|immediately|blocked|заблокир|зудлик|шошил/i,25,"Shoshiltirish yoki qo‘rqitish bor"],[/prize|winner|you won|выигра|приз|ютуқ/i,25,"Kutilmagan sovg‘a va’dasi"],[/send money|fee|переведите|комисси|пул ўтказ/i,35,"Pul yoki karta ma’lumoti so‘ralmoqda"]);
+R.push([/ovoz (ber|yig)|голосова|vote for/i,30,"Ovoz berish bahonasida havola yoki kod so‘ralishi mumkin"],[/rasm(ing)?mi|bu sen(mi)?siz|это ты на фото/i,35,"Qiziqtirib havola ochtirishga urinish"],[/kartaga (pul )?(tashla|o.tkaz)|telefonim (buzil|o.chdi)/i,35,"Yaqiningiz nomidan shoshilinch pul so‘ralmoqda"],[/masofadan|anydesk|teamviewer|ekran(ingiz)?ni ulash/i,45,"Qurilmangizni masofadan boshqarishga urinish"],[/xavfsiz hisob|безопасн\S+ сч[её]т|safe account/i,50,"“Xavfsiz hisob” firibgarlarning usuli"]);
+function old(t){return t.replace(/ö/gi,"o‘").replace(/ğ/gi,"g‘").replace(/ş/gi,"sh").replace(/ç/gi,"ch")}
+function check(v){var s=0,w=[];function add(n,t){if(w.indexOf(t)>-1)return;s+=n;w.push(t)}
+R.forEach(function(r){if(r[0].test(old(v)))add(r[1],r[2])});
+if(tab>0&&tab<4){var h=v.trim().toLowerCase().replace(/^[a-z]+:\/\//,"").split(/[\/?#]/)[0];var at=h.indexOf("@");if(at>-1)h=h.slice(at+1);h=h.split(":")[0];
+var off=B.some(function(b){return h===b[1]||h.slice(-b[1].length-1)==="."+b[1]});
+if(off){return[5,["Domen bazadagi bank domeniga mos: "+esc(h)+". Email yuboruvchisi soxtalashtirilishi ham mumkin."]]}
+if(B.some(function(b){var n=b[1].split(".")[0];return n.length>3&&h.indexOf(n)>-1}))add(60,"Bank nomiga o‘xshatilgan begona domen");
+else if(tab===2)add(40,"Bu domen bank bazasida yo‘q");
+if(/\.(xyz|top|click|icu|shop|tk|ml|cf|gq)$/.test(h))add(30,"Shubhali domen zonasi");
+if(/^http:/i.test(v.trim()))add(20,"Shifrlanmagan HTTP");
+if(/bit\.ly|tinyurl|cutt\.ly|is\.gd/.test(h))add(25,"Qisqartirilgan havola haqiqiy manzilni yashiradi");
+if(/xn--|^\d+\.\d+\.\d+\.\d+$/.test(h)||(h.match(/-/g)||[]).length>1)add(30,"Domen tuzilishi g‘alati")}
+return[Math.min(s,100),w]}
+function show(r){var s=r?r[0]:0;$("dial").style.setProperty("--p",s);$("dial").style.setProperty("--c",s>=60?"var(--coral)":s>=30?"var(--sun)":"var(--mint)");$("score").textContent=r?s:"?";
+$("verdict").textContent=!r?"Natija shu yerda chiqadi":s>=60?"Yuqori xavf. Javob bermang va havolani ochmang.":s>=30?"Ehtiyot bo‘ling. Rasmiy kanal orqali tekshiring.":"Kuchli belgi topilmadi, lekin bu xavfsizlik kafolati emas.";
+$("why").innerHTML=r?r[1].map(function(t){return "<li>"+t+"</li>"}).join(""):""}
+var H=[];try{H=JSON.parse(localStorage.getItem("scamradar"))||[]}catch(e){}
+function hist(){$("hist").innerHTML=H.map(function(x){return '<div class="card"><b>'+x[0]+': '+x[2]+'/100</b><br>'+esc(x[1])+'</div>'}).join("")||'<div class="card">Hali tekshiruv yo‘q. Birinchi xabarni tekshirib ko‘ring.</div>'}
+$("go").onclick=function(){var v=$("txt").value;if(!v.trim()){$("verdict").textContent="Avval matn kiriting.";return}var r=check(v);show(r);H.unshift([T[tab][0],v.replace(/\d{4,}/g,"****").slice(0,40),r[0]]);H=H.slice(0,6);try{localStorage.setItem("scamradar",JSON.stringify(H))}catch(e){}hist()};
+$("demo").onclick=function(){$("txt").value=tr(T[tab][2])};hist();
+
+var P=[["Uzunligi 12 dan kam emas",/.{12,}/],["Bosh harflar bor",/[A-Z]/],["Yozma harflar bor",/[a-z]/],["Sonlar bor",/\d/],["Tinish yoki maxsus belgilar",/[^A-Za-z0-9]/],["Ommabop so‘z emas",/^(?!.*(1234|qwerty|password|parol|admin)).+/i]];
+function pw(){var v=$("pw").value,n=0;$("rules").innerHTML=P.map(function(p){var ok=p[1].test(v);if(ok)n++;return "<div>"+(ok?"● ":"○ ")+p[0]+"</div>"}).join("");$("pbar").style.width=n/6*100+"%";$("pbar").style.background=n<3?"var(--coral)":n<6?"var(--sun)":"var(--mint)"}
+$("pw").oninput=pw;pw();$("eye").onclick=function(){var h=$("pw").type==="password";$("pw").type=h?"text":"password";this.textContent=h?"Yashirish":"Ko‘rsatish"};
+
+/* birinchi javob to‘g‘ri, ekranda aralashtiriladi */
+var Q=["Notanish raqam telefoningizga kelgan kodni so‘rayapti. Siz nima qilasiz?|Suhbatni tugataman|Kodni o‘qib beraman|Yarmini aytaman","Manzil yonidagi qulf belgisi nimani kafolatlaydi?|Aloqa shifrlanganini|Sayt egasi halolligini|Narxlar arzonligini","Do‘stingiz nomidan shoshilinch qarz so‘ralsa?|O‘ziga qo‘ng‘iroq qilib aniqlayman|Darhol o‘tkazaman|Karta rasmimni yuboraman","Qaysi parol chidamliroq?|Tog‘!Olma7Daryo#Qalam|qwerty2026|11223344","Telegramda notanish APK fayl keldi. Nima qilasiz?|O‘rnatmay o‘chiraman|Ochib ko‘raman|Guruhga tarqataman","Akkauntni parol o‘g‘irlansa ham nima saqlab qoladi?|Ikkinchi tasdiqlash bosqichi|Chiroyli avatar|Uzun username","Ishga olishdan oldin to‘lov so‘rashsa, bu nima?|Firibgarlik belgisi|Odatiy tartib|Omad","Ochiq Wi-Fi tarmog‘ida nimadan tiyilgan ma’qul?|Bank ilovasida to‘lov qilishdan|Ob-havo ko‘rishdan|Soatga qarashdan","Qaysi manzil shubhaliroq?|uzcard-sovga.top|cbu.uz|my.gov.uz","Aldanganingizni sezdingiz. Birinchi qadam?|Kartani bloklash|Kutib turish|Firibgar bilan bahslashish"],n=0,ball=0;
+function quiz(){var z=$("quiz");if(n===Q.length){z.innerHTML='<h3>Natija: '+ball+'/10</h3><p>'+(ball>7?"Ajoyib, himoyangiz mustahkam.":"Bilim bo‘limini o‘qib, qayta urinib ko‘ring.")+'</p><button id="re">Qayta boshlash</button>';$("re").onclick=function(){n=ball=0;quiz()};return}
+var a=Q[n].split("|");z.innerHTML="<p>"+(n+1)+"/10</p><h3>"+a[0]+"</h3>";var done=false;
+a.slice(1).map(function(t,i){return[t,i===0,Math.random()]}).sort(function(x,y){return x[2]-y[2]}).forEach(function(o){var b=document.createElement("button");b.className="opt";b.textContent=o[0];if(o[1])b.setAttribute("data-ok","1");b.onclick=function(){if(done)return;done=true;if(o[1])ball++;else b.style.background="var(--coral)";z.querySelector("[data-ok]").style.background="var(--mint)";setTimeout(function(){n++;quiz()},900)};z.appendChild(b)})}
+quiz();
+
+cards("sosg",[["1. Pul yo‘lini yoping","Bankka qo‘ng‘iroq qilib kartani muzlating."],["2. Kirishlarni yangilang","Parollarni almashtirib, begona seanslarni uzing."],["3. Ikkinchi qulf qo‘ying","Har muhim akkauntda qo‘shimcha tasdiqlash yoqilsin."],["4. Izlarni yig‘ing","Yozishmalar, cheklar va raqamlarni o‘chirmang."],["5. Bankni toping",'<a href="#banklar"><u>Ma’lumotnomani ochish</u></a>'],["6. Rasman xabar bering",'Militsiya raqami: <a href="tel:102"><u>102</u></a>']],["coral","sun",""]);
+cards("know",[[ic("hook")+"Phishing","Haqiqiysiga o‘xshatilgan sahifa sizdan ma’lumot yig‘adi."],[ic("phone")+"Smishing","Qisqa xabardagi tugma tuzoqqa olib boradi."],[ic("call")+"Vishing","Ishonchli ovoz sizni shoshirib, kod oladi."],[ic("gift")+"Soxta yutuq","Bepul sovg‘a uchun avval to‘lov so‘raladi."],[ic("case")+"Ish tuzog‘i","Katta maosh va’dasi ortidan badal talab qilinadi."],[ic("chart")+"Piramida","Pulingiz tez ko‘payadi degan ertak."],[ic("lock")+"Profil bosib olish","Akkauntingizdan tanishlaringizga yozishadi."],[ic("mind")+"Psixologik bosim","Qo‘rquv, rahm yoki ochko‘zlik nishonga olinadi."]]);
+cards("law",[["Kod faqat sizniki","Uni so‘ragan har kimni rad eting."],["O‘n soniya to‘xtang","Shoshirayotgan xabar ikki marta o‘qilsin."],["Manzilni o‘qing","Bitta ortiqcha harf ham muhim."],["Har eshikka alohida kalit","Parollar takrorlanmasin."],["Yangilanishni kechiktirmang","Eski ilovada teshik ko‘p bo‘ladi."],["O‘zingiz qo‘ng‘iroq qiling","Raqamni rasmiy saytdan oling."]],["blue","","mint"]);
+
+var root=document.documentElement;
+function mode(){var l=root.getAttribute("data-theme")==="light";$("mode").innerHTML=ic(l?"moon":"sun")+(l?"Tun":"Kun")}
+$("mode").onclick=function(){var t=root.getAttribute("data-theme")==="light"?"dark":"light";root.setAttribute("data-theme",t);try{localStorage.setItem("scamradar-t",t)}catch(e){}mode()};mode();
+$("gen").onclick=function(){var c="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%&*?",a=new Uint32Array(16),p="";crypto.getRandomValues(a);for(var i=0;i<16;i++)p+=c.charAt(a[i]%c.length);$("gout").textContent=p};
+$("copy").onclick=function(){var b=this,t=$("gout").textContent;if(t.length!==16||!navigator.clipboard)return;navigator.clipboard.writeText(t).then(function(){b.textContent="Nusxalandi"})};
+var C=[["“Bankdanman. Kartangizdan pul yechilyapti, SMS kodni ayting.”","Go‘shakni qo‘yib, bankka o‘zim qo‘ng‘iroq qilaman","Kodni tez aytaman"],["“Siz avtomobil yutdingiz! Rasmiylashtirish uchun pul o‘tkazing.”","Pul o‘tkazmayman","Yutuqni olish uchun to‘layman"],["“Onajon, telefonim buzildi, shu kartaga pul tashlang.”","Eski raqamiga qo‘ng‘iroq qilib tekshiraman","Darhol pul tashlayman"],["“Soliq idorasidanman. Qarzingiz bor, hozir shu havola orqali to‘lang.”", "Havolani ochmay, rasmiy kanaldan tekshiraman", "Havoladan darhol to‘layman"],["“Operatoringizdanman. Raqamingiz o‘chmasligi uchun telefoningizga kelgan kodni ayting.”", "Kodni aytmay, operatorga o‘zim qo‘ng‘iroq qilaman", "Kodni aytib beraman"],["“Bank xavfsizlik xizmatidanman. Pulingizni himoyalash uchun xavfsiz hisobga o‘tkazing.”", "Go‘shakni qo‘yaman, bunday hisobga pul o‘tkazmayman", "Aytilgan hisobga o‘tkazaman"],["“Sizga kredit tasdiqlandi. Telefoningizga biz yuborgan ilovani o‘rnating.”", "Notanish ilovani o‘rnatmayman", "Ilovani o‘rnataman"]],k=0;
+function call(){var c=C[k];$("call").textContent=c[0];$("ans").innerHTML="";var o=[1,2];if(Math.random()<.5)o.reverse();o.forEach(function(i){var b=document.createElement("button");b.className="opt";b.textContent=c[i];b.onclick=function(){$("call").textContent=i===1?"To‘g‘ri qaror.":"Xato. Bu firibgarga yordam beradi.";$("ans").innerHTML="";var x=document.createElement("button");x.textContent="Keyingi qo‘ng‘iroq";x.onclick=function(){k=(k+1)%C.length;call()};$("ans").appendChild(x)};$("ans").appendChild(b)})}
+call();
+var A=["Har xizmatda alohida parol","Telegramda 2 bosqichli himoya","Bank ilovasida SMS xabarnoma","Telefonda ekran qulfi","Ilovalar yangilangan","Noma’lum APK o‘rnatmayman"];
+$("audit").innerHTML=A.map(function(t){return '<label><input type="checkbox">'+t+'</label>'}).join("");
+function audit(){var n=$("audit").querySelectorAll(":checked").length;$("ares").textContent="Himoya darajasi: "+Math.round(n/A.length*100)+"%"}
+$("audit").onchange=audit;audit();
+$("mk").onclick=function(){$("rep").value=tr("Ariza.\nHolat: "+$("kind").value+".\nVaqti: "+($("when").value||"________")+".\nMenga nisbatan firibgarlik sodir etilgan deb hisoblayman. Holatni tekshirib, chora ko‘rishingizni so‘rayman.\nF.I.Sh.: ________\nTelefon: ________")};
+
+document.addEventListener("pointermove",function(e){var c=e.target.closest&&e.target.closest(".card");if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty("--x",e.clientX-r.left+"px");c.style.setProperty("--y",e.clientY-r.top+"px")});
+$("qb").onclick=function(){var v=$("qs").value.trim();if(!v){$("qs").focus();return}var i=/^(https?:\/\/|www\.)\S+$/i.test(v)?1:0;$("tabs").children[i].click();$("txt").value=v;location.hash="tekshir";$("go").click();$("qs").value=""};
+$("top").innerHTML=$("know").innerHTML;
+var D=[["nbu.uz",1],["nbu-uz.top",0],["kapitalbank.uz",1],["kapitalbank-bonus.com",0],["agrobank.uz",1],["agr0bank.uz",0],["xb.uz",1],["uzumbank-sovga.xyz",0],["hamkorbank.uz",1],["hamkorbamk.uz",0]].sort(function(){return Math.random()-.5}),gi=0,ok=0,all=0;
+function dom(){$("dom").textContent=D[gi][0]}
+function guess(v){var good=D[gi][1]===v;all++;if(good)ok++;$("gres").textContent=(good?"To‘g‘ri: ":"Xato: ")+D[gi][0]+(D[gi][1]?" haqiqiy":" soxta");$("gsc").textContent="Ball: "+ok+"/"+all;gi=(gi+1)%D.length;dom()}
+$("real").onclick=function(){guess(1)};$("fake").onclick=function(){guess(0)};dom();
+$("clr").onclick=function(){H=[];try{localStorage.removeItem("scamradar")}catch(e){}hist()};
+$("qs").onkeydown=function(e){if(e.key==="Enter")$("qb").click()};
+$("share").onclick=function(){var t=tr("Ehtiyot bo‘ling! Shubhali xabarlarga ishonmang, SMS kodni hech kimga aytmang va pul o‘tkazishdan oldin qo‘ng‘iroq qilib tekshiring.");function no(){$("smsg").textContent=t}if(navigator.share)navigator.share({text:t}).catch(no);else if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){$("smsg").textContent="Nusxalandi."},no);else no()};
+(function(){var hs=[].slice.call($("bilim").querySelectorAll("h2")).slice(1),names=["Usullar","Holatlar","APK","Odatlar","Savollar"],blocks=hs.map(function(x){x.hidden=true;return x.nextElementSibling});
+function open(n){blocks.forEach(function(b,i){b.style.display=i===n?"":"none"})}
+chips("btabs",names.map(function(n){return[n]}),function(x,i){open(i)});open(0)})();
+function route(){var id=location.hash.slice(1);if(!$(id))id="bosh";[].forEach.call(document.querySelectorAll("section"),function(s){s.className=s.id===id?"on":""});[].forEach.call(document.querySelectorAll("nav a"),function(a){a.className=(a.hash==="#"+id?"on":"")+(a.hash==="#bilim"?" end":"")});scrollTo(0,0)}
+onhashchange=route;route();
+$("viz").ontoggle=function(){var f=this.querySelector("iframe");if(this.open&&!f.src)f.src=f.getAttribute("data-src")};
+
+/* Yangi özbek alifbosi (2026). Manzillar va inglizcha atamalar özgarmaydi. */
+function yangi(t){return t.split(/(\s+)/).map(function(w){if(/:\/\/|@|\.[a-z]{2}|hing/i.test(w))return w;return w.replace(/([oOgG])[‘ʻ']/g,function(m,c){return {o:"ö",O:"Ö",g:"ğ",G:"Ğ"}[c]}).replace(/sh/g,"ş").replace(/S[hH]/g,"Ş").replace(/ch/g,"ç").replace(/C[hH]/g,"Ç")}).join("")}
+function key(t){return t.replace(/[‘’ʻ']/g,"").trim()}
+var M={};["Bosh|Главная|Home","Tekshir|Проверка|Scan","Banklar|Банки|Banks","Parol|Пароль|Password","Test|Тест|Quiz","Lab|Лаб|Lab","Bilim|Знания|Learn","Kun|День|Light","Tun|Ночь|Dark","ScamRadar firibgardan oldin turadi|ScamRadar на шаг впереди мошенника|ScamRadar stays ahead of scammers","Shubhali xabar, havola, email va parolni bir necha soniyada tekshiring. Tahlil brauzeringizning o‘zida bajariladi.|Проверьте сообщение, ссылку, email и пароль за секунды. Анализ идёт в вашем браузере.|Check a message, link, email or password in seconds. Analysis runs in your browser.","Xabar yoki havolani shu yerga joylang|Вставьте сообщение или ссылку|Paste a message or link here","Skanerlash|Сканировать|Scan","Aldanib qoldim, nima qilay?|Меня обманули, что делать?|I was scammed, what now?","bankning sayti va raqami|сайты и номера банков|bank sites and numbers","10 savol|10 вопросов|10 questions","Kiber bilimingizni sinang|Проверьте свои знания|Test your cyber knowledge","Parolingiz qanchalik kuchli?|Насколько надёжен пароль?|How strong is your password?","Loyiha haqida|О проекте|About","ScamRadar nima va kim yaratgan|Что такое ScamRadar и кто автор|What ScamRadar is and who made it","Kiber laboratoriya|Киберлаборатория|Cyber lab","Parol yaratish, qo‘ng‘iroq trenajyori, himoya auditi va ariza matni|Генератор паролей, тренажёр звонков, аудит и заявление|Password generator, call trainer, audit and report","Radardagi tahdidlar|Угрозы на радаре|Threats on the radar","Skanerlash tarixi|История проверок|Scan history","Hali tekshiruv yo‘q. Birinchi xabarni tekshirib ko‘ring.|Проверок пока нет. Проверьте первое сообщение.|No scans yet. Try your first message.","Skaner: nimadan shubhalanyapsiz?|Сканер: что вас насторожило?|Scanner: what looks suspicious?","SMS va chat|SMS и чат|SMS and chat","Sayt manzili|Адрес сайта|Web address","Bank sahifasi|Страница банка|Bank page","Pochta|Почта|Email","Suhbat|Разговор|Conversation","SMS yoki Telegram xabarini joylang|Вставьте SMS или сообщение Telegram|Paste an SMS or Telegram message","Havolani joylang|Вставьте ссылку|Paste the link","Bank nomidan kelgan havolani joylang|Вставьте ссылку от имени банка|Paste the link sent as your bank","Yuboruvchi email manzilini yozing|Введите email отправителя|Enter the sender’s email","U sizga nima dedi yoki nima so‘radi?|Что вам сказали или попросили?|What did they say or ask for?","Misol ko‘rsat|Пример|Example","Natija shu yerda chiqadi|Результат появится здесь|The result appears here","Avval matn kiriting.|Сначала введите текст.|Enter some text first.","Yuqori xavf. Javob bermang va havolani ochmang.|Высокий риск. Не отвечайте и не открывайте ссылку.|High risk. Do not reply or open the link.","Ehtiyot bo‘ling. Rasmiy kanal orqali tekshiring.|Осторожно. Проверьте через официальный канал.|Be careful. Verify through an official channel.","Kuchli belgi topilmadi, lekin bu xavfsizlik kafolati emas.|Явных признаков нет, но это не гарантия.|No strong signs, but this is no guarantee.","Maxfiy kod yoki parol tilga olingan|Упоминается секретный код или пароль|Mentions a secret code or password","Shoshiltirish yoki qo‘rqitish bor|Есть давление или запугивание|Uses urgency or threats","Kutilmagan sovg‘a va’dasi|Обещан неожиданный подарок|Promises an unexpected prize","Pul yoki karta ma’lumoti so‘ralmoqda|Просят деньги или данные карты|Asks for money or card details","Oson daromad taklifi|Предлагают лёгкий заработок|Offers easy income","APK fayl: telefoningizga zarar yetkazishi mumkin|APK-файл может навредить телефону|APK file may harm your phone","Ichida havola bor|Внутри есть ссылка|Contains a link","Bank nomiga o‘xshatilgan begona domen|Чужой домен, похожий на банк|Foreign domain imitating a bank","Bu domen bank bazasida yo‘q|Домена нет в базе банков|Domain is not in the bank list","Shubhali domen zonasi|Подозрительная доменная зона|Suspicious domain zone","Shifrlanmagan HTTP|Незашифрованный HTTP|Unencrypted HTTP","Qisqartirilgan havola haqiqiy manzilni yashiradi|Короткая ссылка скрывает адрес|Short link hides the real address","Domen tuzilishi g‘alati|Странная структура домена|Unusual domain structure","Domen bazadagi bank domeniga mos|Домен совпадает с доменом банка|Domain matches a listed bank","Email yuboruvchisi soxtalashtirilishi ham mumkin.|Отправителя email тоже можно подделать.|An email sender can also be spoofed.","Bank rekvizitlari ma’lumotnomasi|Справочник банков|Bank directory","Bank nomi yoki domeni|Название или домен банка|Bank name or domain","Barchasi|Все|All","Davlat|Государственный|State","Xususiy|Частный|Private","Xorijiy|Иностранный|Foreign","Qo‘ng‘iroq|Звонок|Call","Bank topilmadi. Nomini boshqacha yozib ko‘ring.|Банк не найден. Напишите иначе.|No bank found. Try another spelling.","Parolingiz buzib bo‘lmasmi?|Ваш пароль не взломать?|Is your password unbreakable?","Parolni kiriting|Введите пароль|Enter a password","Ko‘rsatish|Показать|Show","Yashirish|Скрыть|Hide","Yozganingiz qurilmangizdan tashqariga chiqmaydi.|Введённое не покидает устройство.|Nothing you type leaves your device.","Uzunligi 12 dan kam emas|Не короче 12 символов|At least 12 characters","Bosh harflar bor|Есть заглавные буквы|Has capital letters","Yozma harflar bor|Есть строчные буквы|Has lowercase letters","Sonlar bor|Есть цифры|Has numbers","Tinish yoki maxsus belgilar|Есть спецсимволы|Has symbols","Ommabop so‘z emas|Не популярное слово|Not a common word","O‘zingizni sinovdan o‘tkazing|Проверьте себя|Test yourself","Natija|Результат|Score","Ajoyib, himoyangiz mustahkam.|Отлично, защита крепкая.|Great, your defence is solid.","Bilim bo‘limini o‘qib, qayta urinib ko‘ring.|Почитайте раздел знаний и повторите.|Read the Learn section and retry.","Qayta boshlash|Заново|Restart","Parol generatori|Генератор паролей|Password generator","Tugmani bosing|Нажмите кнопку|Press the button","Yaratish|Создать|Generate","Nusxalash|Копировать|Copy","Nusxalandi|Скопировано|Copied","Qo‘ng‘iroq trenajyori|Тренажёр звонков|Call trainer","Himoya auditi|Аудит защиты|Security audit","Ariza matni|Текст заявления|Report text","Kartamdan pul yechildi|С карты списали деньги|Money taken from my card","Akkauntim o‘g‘irlandi|Мой аккаунт украли|My account was stolen","Soxta saytga ma’lumot kiritdim|Ввёл данные на поддельном сайте|I entered data on a fake site","Qachon bo‘ldi?|Когда это случилось?|When did it happen?","Matn tayyorlash|Составить текст|Create text","Ariza.|Заявление.|Report.","Holat|Случай|Case","Vaqti|Время|Time","F.I.Sh.|Ф.И.О.|Full name","Telefon|Телефон|Phone","Menga nisbatan firibgarlik sodir etilgan deb hisoblayman. Holatni tekshirib, chora ko‘rishingizni so‘rayman.|Считаю, что в отношении меня совершено мошенничество. Прошу проверить и принять меры.|I believe I have been defrauded. Please investigate and take action.","Har xizmatda alohida parol|Разные пароли везде|Unique password everywhere","Telegramda 2 bosqichli himoya|Двухэтапная защита в Telegram|Two-step protection in Telegram","Bank ilovasida SMS xabarnoma|SMS-уведомления банка|Bank SMS alerts","Telefonda ekran qulfi|Блокировка экрана|Screen lock","Ilovalar yangilangan|Приложения обновлены|Apps are updated","Noma’lum APK o‘rnatmayman|Не ставлю неизвестные APK|I install no unknown APKs","Himoya darajasi|Уровень защиты|Protection level","“Bankdanman. Kartangizdan pul yechilyapti, SMS kodni ayting.”|«Это банк. С карты списывают деньги, назовите код из SMS».|“This is your bank. Money is leaving your card, tell me the SMS code.”","Go‘shakni qo‘yib, bankka o‘zim qo‘ng‘iroq qilaman|Положу трубку и сам позвоню в банк|Hang up and call the bank myself","Kodni tez aytaman|Быстро назову код|Tell the code quickly","“Siz avtomobil yutdingiz! Rasmiylashtirish uchun pul o‘tkazing.”|«Вы выиграли машину! Переведите деньги на оформление».|“You won a car! Send money for the paperwork.”","Pul o‘tkazmayman|Не переведу|Send nothing","Yutuqni olish uchun to‘layman|Заплачу за приз|Pay to get the prize","“Onajon, telefonim buzildi, shu kartaga pul tashlang.”|«Мама, телефон сломался, переведи на эту карту».|“Mum, my phone broke, send money to this card.”","Eski raqamiga qo‘ng‘iroq qilib tekshiraman|Позвоню по старому номеру|Call the old number to check","Darhol pul tashlayman|Сразу переведу|Send money at once","To‘g‘ri qaror.|Верное решение.|Right call.","Xato. Bu firibgarga yordam beradi.|Ошибка. Это помогает мошеннику.|Wrong. That helps the scammer.","Keyingi qo‘ng‘iroq|Следующий звонок|Next call","Firibgarlar qanday ishlaydi|Как действуют мошенники|How scammers work","Kundalik kiber odatlar|Ежедневные киберпривычки|Daily cyber habits","Sizni qiziqtirishi mumkin|Вопросы и ответы|Questions and answers","Skaner nimaga qarab baho beradi?|Как сканер оценивает?|How does the scanner score?","Matndagi bosim, pul yoki maxfiy ma’lumot so‘rovi va manzilning tuzilishiga.|По давлению, просьбам о деньгах или данных и виду адреса.|Pressure, requests for money or secrets, and the address shape.","Yozganlarimni kimdir ko‘radimi?|Кто-то видит мой текст?|Does anyone see what I type?","Yo‘q. Tahlil telefoningiz yoki kompyuteringizning o‘zida ishlaydi.|Нет. Анализ идёт на вашем устройстве.|No. Analysis runs on your device.","Qulf belgisi bor saytga ishonsam bo‘ladimi?|Можно ли верить сайту с замком?|Can I trust a site with a padlock?","Faqat qulfga qarab emas. Manzilni harfma-harf o‘qing.|Не только по замку. Читайте адрес по буквам.|Not by the lock alone. Read the address letter by letter.","Ball past chiqsa-chi?|А если балл низкий?|What if the score is low?","Bu kafolat emas. Ikkilansangiz, tashkilotga o‘zingiz qo‘ng‘iroq qiling.|Это не гарантия. Сомневаетесь — позвоните сами.|No guarantee. If unsure, call the organisation yourself.","ScamRadar nima?|Что такое ScamRadar?|What is ScamRadar?","Shubhali xabar, havola va emaildagi firibgarlik belgilarini aniqlashga yordam beradigan raqamli xavfsizlik platformasi.|Платформа, помогающая находить признаки мошенничества в сообщениях, ссылках и письмах.|A platform that helps spot fraud signs in messages, links and emails.","Maqsad|Цель|Goal","Har bir foydalanuvchi bosishdan oldin tekshirishni odat qilsin.|Привычка проверять перед нажатием.|Make checking before clicking a habit.","Maxfiylik|Конфиденциальность|Privacy","Matn va parollar serverga yuborilmaydi, tahlil brauzerda bajariladi.|Тексты и пароли не отправляются на сервер.|Text and passwords are never sent to a server.","Cheklov|Ограничение|Limits","Natija taxminiy. Shubha qolsa, tashkilotning rasmiy kanaliga murojaat qiling.|Результат приблизительный. При сомнении обратитесь в организацию.|Results are approximate. If in doubt, contact the organisation.","Muallif|Автор|Author","Shoshilinch yordam: hozir nima qilish kerak|Срочная помощь: что делать сейчас|Urgent help: what to do now","1. Pul yo‘lini yoping|1. Остановите списания|1. Stop the money","Bankka qo‘ng‘iroq qilib kartani muzlating.|Позвоните в банк и заморозьте карту.|Call your bank and freeze the card.","2. Kirishlarni yangilang|2. Обновите доступы|2. Reset your logins","Parollarni almashtirib, begona seanslarni uzing.|Смените пароли, завершите чужие сеансы.|Change passwords and end unknown sessions.","3. Ikkinchi qulf qo‘ying|3. Второй замок|3. Add a second lock","Har muhim akkauntda qo‘shimcha tasdiqlash yoqilsin.|Включите двухфакторную защиту.|Turn on two-factor protection.","4. Izlarni yig‘ing|4. Сохраните следы|4. Keep the evidence","Yozishmalar, cheklar va raqamlarni o‘chirmang.|Не удаляйте переписку, чеки и номера.|Keep chats, receipts and numbers.","5. Bankni toping|5. Найдите банк|5. Find your bank","Ma’lumotnomani ochish|Открыть справочник|Open the directory","6. Rasman xabar bering|6. Сообщите официально|6. Report it officially","Militsiya raqami:|Номер милиции:|Police number:","Soxta yutuq|Ложный выигрыш|Fake prize","Ish tuzog‘i|Ловушка с работой|Job trap","Piramida|Пирамида|Pyramid scheme","Profil bosib olish|Захват профиля|Account takeover","Psixologik bosim|Психологическое давление|Psychological pressure","Haqiqiysiga o‘xshatilgan sahifa sizdan ma’lumot yig‘adi.|Поддельная страница собирает ваши данные.|A lookalike page collects your data.","Qisqa xabardagi tugma tuzoqqa olib boradi.|Ссылка из SMS ведёт в ловушку.|A link in a text leads to a trap.","Ishonchli ovoz sizni shoshirib, kod oladi.|Уверенный голос торопит и выманивает код.|A confident voice rushes you into giving a code.","Bepul sovg‘a uchun avval to‘lov so‘raladi.|За «бесплатный» приз просят оплату.|A “free” prize asks for payment first.","Katta maosh va’dasi ortidan badal talab qilinadi.|Обещают зарплату, но требуют взнос.|A big salary promise, then a fee.","Pulingiz tez ko‘payadi degan ertak.|Сказка о быстром росте денег.|A tale of quickly growing money.","Akkauntingizdan tanishlaringizga yozishadi.|Пишут знакомым от вашего имени.|They message your contacts as you.","Qo‘rquv, rahm yoki ochko‘zlik nishonga olinadi.|Играют на страхе, жалости и жадности.|Targets fear, pity or greed.","Kod faqat sizniki|Код только ваш|Your code is yours","Uni so‘ragan har kimni rad eting.|Откажите всем, кто его просит.|Refuse anyone who asks.","O‘n soniya to‘xtang|Пауза 10 секунд|Pause ten seconds","Shoshirayotgan xabar ikki marta o‘qilsin.|Перечитайте срочное сообщение.|Read urgent messages twice.","Manzilni o‘qing|Читайте адрес|Read the address","Bitta ortiqcha harf ham muhim.|Важна даже одна лишняя буква.|One extra letter matters.","Har eshikka alohida kalit|Каждой двери свой ключ|A key for every door","Parollar takrorlanmasin.|Не повторяйте пароли.|Never reuse passwords.","Yangilanishni kechiktirmang|Не откладывайте обновления|Do not delay updates","Eski ilovada teshik ko‘p bo‘ladi.|В старых программах больше дыр.|Old apps have more holes.","O‘zingiz qo‘ng‘iroq qiling|Звоните сами|Make the call yourself","Raqamni rasmiy saytdan oling.|Номер берите на сайте.|Get the number from the official site.","tomonidan yaratilgan.|— автор.|made this.","Notanish raqam telefoningizga kelgan kodni so‘rayapti. Siz nima qilasiz?|Незнакомец просит код из SMS. Ваши действия?|A stranger asks for your SMS code. What do you do?","Suhbatni tugataman|Закончу разговор|End the call","Kodni o‘qib beraman|Прочитаю код|Read out the code","Yarmini aytaman|Скажу половину|Tell half of it","Manzil yonidagi qulf belgisi nimani kafolatlaydi?|Что гарантирует замок у адреса?|What does the padlock guarantee?","Aloqa shifrlanganini|Шифрование связи|The connection is encrypted","Sayt egasi halolligini|Честность владельца|The owner is honest","Narxlar arzonligini|Низкие цены|Low prices","Do‘stingiz nomidan shoshilinch qarz so‘ralsa?|«Друг» срочно просит в долг?|A “friend” urgently asks for a loan?","O‘ziga qo‘ng‘iroq qilib aniqlayman|Позвоню ему сам|Call them to check","Darhol o‘tkazaman|Сразу переведу|Transfer at once","Karta rasmimni yuboraman|Пришлю фото карты|Send a photo of my card","Qaysi parol chidamliroq?|Какой пароль надёжнее?|Which password is stronger?","Telegramda notanish APK fayl keldi. Nima qilasiz?|Пришёл незнакомый APK. Что делать?|An unknown APK arrives. What do you do?","O‘rnatmay o‘chiraman|Удалю без установки|Delete without installing","Ochib ko‘raman|Открою|Open it","Guruhga tarqataman|Разошлю в группу|Share it to a group","Akkauntni parol o‘g‘irlansa ham nima saqlab qoladi?|Что спасёт аккаунт, если пароль украден?|What saves an account if the password leaks?","Ikkinchi tasdiqlash bosqichi|Второй этап проверки|A second verification step","Chiroyli avatar|Красивый аватар|A nice avatar","Uzun username|Длинный ник|A long username","Ishga olishdan oldin to‘lov so‘rashsa, bu nima?|Просят оплату до приёма на работу?|A fee before hiring means?","Firibgarlik belgisi|Признак мошенничества|A sign of fraud","Odatiy tartib|Обычный порядок|Normal practice","Omad|Удача|Good luck","Ochiq Wi-Fi tarmog‘ida nimadan tiyilgan ma’qul?|Чего не делать в открытом Wi-Fi?|What to avoid on open Wi-Fi?","Bank ilovasida to‘lov qilishdan|Платежей в приложении банка|Bank payments","Ob-havo ko‘rishdan|Просмотра погоды|Checking the weather","Soatga qarashdan|Взгляда на часы|Checking the time","Qaysi manzil shubhaliroq?|Какой адрес подозрительнее?|Which address is more suspicious?","Aldanganingizni sezdingiz. Birinchi qadam?|Вас обманули. Первый шаг?|You were scammed. First step?","Kartani bloklash|Заблокировать карту|Block the card","Kutib turish|Подождать|Wait","Firibgar bilan bahslashish|Спорить с мошенником|Argue with the scammer"].forEach(function(r){var a=r.split("|");M[key(a[0])]=a});
+["Muallif|Автор|Creator","Yaratuvchi haqida|О создателе|About the creator","Izzatbek Xamdamov va uning vizitkasi|Иззатбек Хамдамов и его визитка|Izzatbek Xamdamov and his portfolio","(Izzatbek Xamdamov), batafsil|(Иззатбек Хамдамов), подробнее|(Izzatbek Xamdamov), more",", ScamRadar yaratuvchisi|, создатель ScamRadar|, creator of ScamRadar","Qarshi davlat universiteti, Iqtisodiyot (3-kurs). Qarshi, O‘zbekiston.|Каршинский государственный университет, экономика (3 курс). Карши, Узбекистан.|Karshi State University, Economics (3rd year). Karshi, Uzbekistan.","Dasturlash ko‘nikmalari|Навыки программирования|Programming skills","Loyihalar|Проекты|Projects",": firibgarlikdan raqamli himoya.|: цифровая защита от мошенничества.|: digital protection against fraud.","Moliya Sessiya Test Platformasi|Тестовая платформа «Финансовая сессия»|Finance Session Test Platform","Test platformasini ochish|Открыть тестовую платформу|Open the test platform","Aloqa|Контакты|Contact","Shaxsiy vizitka saytim|Мой сайт-визитка|My portfolio site","Vizitkani to‘liq ochish|Открыть визитку полностью|Open the full portfolio","Shu yerning o‘zida ko‘rish|Посмотреть прямо здесь|View it right here"].forEach(function(s){var a=s.split("|");M[key(a[0])]=a});
+["“Soliq idorasidanman. Qarzingiz bor, hozir shu havola orqali to‘lang.”|«Я из налоговой. У вас долг, оплатите сейчас по этой ссылке.»|“This is the tax office. You have a debt, pay now through this link.”", "Havolani ochmay, rasmiy kanaldan tekshiraman|Не открою ссылку, проверю через официальный канал|I won’t open the link and will check officially", "Havoladan darhol to‘layman|Сразу оплачу по ссылке|I’ll pay through the link now", "“Operatoringizdanman. Raqamingiz o‘chmasligi uchun telefoningizga kelgan kodni ayting.”|«Я ваш оператор. Чтобы номер не отключили, назовите код из сообщения.»|“I’m your mobile operator. Tell me the code you received or your number will be cut off.”", "Kodni aytmay, operatorga o‘zim qo‘ng‘iroq qilaman|Не назову код и сам позвоню оператору|I won’t share it and will call the operator myself", "Kodni aytib beraman|Назову код|I’ll tell them the code", "“Bank xavfsizlik xizmatidanman. Pulingizni himoyalash uchun xavfsiz hisobga o‘tkazing.”|«Служба безопасности банка. Переведите деньги на безопасный счёт.»|“Bank security here. Move your money to a safe account.”", "Go‘shakni qo‘yaman, bunday hisobga pul o‘tkazmayman|Положу трубку и не стану переводить|I’ll hang up and transfer nothing", "Aytilgan hisobga o‘tkazaman|Переведу на названный счёт|I’ll transfer it to that account", "“Sizga kredit tasdiqlandi. Telefoningizga biz yuborgan ilovani o‘rnating.”|«Вам одобрен кредит. Установите приложение, которое мы прислали.»|“Your loan is approved. Install the app we sent you.”", "Notanish ilovani o‘rnatmayman|Не буду ставить незнакомое приложение|I won’t install an unknown app", "Ilovani o‘rnataman|Установлю приложение|I’ll install the app", "Keyingi qo‘ng‘iroq|Следующий звонок|Next call"].forEach(function(s){var a=s.split("|");if(!M[key(a[0])])M[key(a[0])]=a});
+["Yaqinlarni ogohlantirish|Предупредить близких|Warn your family", "Tarixni tozalash|Очистить историю|Clear history", "Haqiqiymi yoki soxta?|Настоящий или фальшивый?|Real or fake?", "Manzilga diqqat bilan qarang.|Внимательно посмотрите на адрес.|Look at the address carefully.", "Haqiqiy|Настоящий|Real", "Soxta|Фальшивый|Fake", "haqiqiy|настоящий|real", "soxta|фальшивый|fake", "To‘g‘ri|Верно|Correct", "Xato|Ошибка|Wrong", "Ball|Счёт|Score", "Oilaviy maxfiy so‘z|Семейное кодовое слово|Family code word", "Yaqiningiz nomidan shoshilinch pul so‘rashsa, oldindan kelishilgan maxfiy so‘zni so‘rang.|Если от имени близкого срочно просят деньги, спросите заранее оговорённое кодовое слово.|If someone urgently asks for money as a relative, ask for your agreed code word.", "Ovoz va video ham soxta bo‘lishi mumkin. Maxfiy so‘zni chatda yozmang.|Голос и видео тоже могут быть поддельными. Не пишите кодовое слово в чате.|Voice and video can be faked too. Never type the code word in a chat.", "Ehtiyot bo‘ling! Shubhali xabarlarga ishonmang, SMS kodni hech kimga aytmang va pul o‘tkazishdan oldin qo‘ng‘iroq qilib tekshiring.|Будьте осторожны! Не доверяйте подозрительным сообщениям, никому не называйте код из SMS и перезванивайте перед переводом денег.|Be careful! Do not trust suspicious messages, never share SMS codes, and call to check before sending money.", "Nusxalandi.|Скопировано.|Copied."].forEach(function(s){var a=s.split("|");if(!M[key(a[0])])M[key(a[0])]=a});
+["Ko‘p uchraydigan holatlar|Частые случаи|Common cases", "Past ball xavfsizlik kafolati emas.|Низкий балл не гарантирует безопасность.|A low score is not a guarantee of safety.", "Ovoz berish bahonasida havola yoki kod so‘ralishi mumkin|Под видом голосования могут запросить ссылку или код|A fake vote may ask for a link or code", "Qiziqtirib havola ochtirishga urinish|Приманка, чтобы вы открыли ссылку|Bait to make you open a link", "Yaqiningiz nomidan shoshilinch pul so‘ralmoqda|От имени близкого срочно просят деньги|Urgent money request in a relative’s name", "Qurilmangizni masofadan boshqarishga urinish|Попытка удалённого доступа к устройству|Attempt to control your device remotely", "“Xavfsiz hisob” firibgarlarning usuli|«Безопасный счёт» — уловка мошенников|A “safe account” is a scam tactic", "Telegramdagi “bu rasm seniki” xabari|Сообщение в Telegram «это твоё фото»|The “is this your photo” message", "Tanishingiz nomidan havola yoki fayl keladi. Ochmang, tanishingizga qo‘ng‘iroq qiling.|От имени знакомого приходит ссылка или файл. Не открывайте, позвоните знакомому.|A link or file arrives from a friend’s account. Don’t open it, call your friend.", "Soxta ovoz berish|Фальшивое голосование|Fake voting", "Havola Telegram kodingizni so‘raydi. Kodni kiritsangiz, akkauntingizni yo‘qotasiz.|Ссылка просит код Telegram. Введёте код — потеряете аккаунт.|The link asks for your Telegram code. Enter it and you lose your account.", "Xaridorman, pul o‘tkazaman|Я покупатель, переведу деньги|I’m a buyer, I’ll pay you", "E’loningizga yozgan odam pul olish uchun karta muddati va SMS kodni so‘raydi. Bermang.|Покупатель просит срок карты и код из SMS, чтобы перевести деньги. Не давайте.|A buyer asks for card expiry and SMS code to pay you. Don’t share them."].forEach(function(s){var a=s.split("|");M[key(a[0])]=a});
+["APK va ruxsatlar|APK и разрешения|APK and permissions", "SMS o‘qish ruxsati|Доступ к SMS|SMS permission", "Ilova bankdan kelgan kodlarni ko‘rishi mumkin. Notanish ilovaga bu ruxsatni bermang.|Приложение сможет видеть коды банка. Не давайте этот доступ незнакомому приложению.|The app can read your bank codes. Don’t grant this to an unknown app.", "Maxsus imkoniyatlar (Accessibility)|Специальные возможности|Accessibility permission", "Bu ruxsat ilovaga ekranni ko‘rish va sizning o‘rningizga tugma bosish imkonini beradi.|Этот доступ позволяет приложению видеть экран и нажимать кнопки за вас.|It lets an app see your screen and tap buttons for you.", "Notanish APK fayl|Незнакомый APK-файл|Unknown APK file", "Chatda kelgan APK faylni o‘rnatmang. Ilovani faqat rasmiy do‘kondan oling.|Не устанавливайте APK из чата. Берите приложения только из официального магазина.|Don’t install an APK sent in a chat. Get apps only from the official store.", "O‘rnatib qo‘ygan bo‘lsangiz|Если уже установили|If you already installed it", "Internetni o‘chiring, boshqa telefondan bankka qo‘ng‘iroq qiling, ilovani o‘chiring va parollarni almashtiring. Shubha qolsa, mutaxassisga ko‘rsating.|Отключите интернет, позвоните в банк с другого телефона, удалите приложение и смените пароли. Если есть сомнения, покажите специалисту.|Go offline, call your bank from another phone, remove the app and change passwords. If unsure, see a specialist."].forEach(function(s){var a=s.split("|");M[key(a[0])]=a});
+["Usullar|Схемы|Tactics","Holatlar|Случаи|Cases","Odatlar|Привычки|Habits","Savollar|Вопросы|Questions"].forEach(function(s){var a=s.split("|");M[key(a[0])]=a});
+var KM={"o‘":"ў","g‘":"ғ",sh:"ш",ch:"ч",yo:"ё",yu:"ю",ya:"я",ye:"е",a:"а",b:"б",d:"д",e:"е",f:"ф",g:"г",h:"ҳ",i:"и",j:"ж",k:"к",l:"л",m:"м",n:"н",o:"о",p:"п",q:"қ",r:"р",s:"с",t:"т",u:"у",v:"в",x:"х",y:"й",z:"з",c:"ц","’":"ъ"};
+function kril(t){return t.split(/(\s+)/).map(function(w){if(/:\/\/|@|\.[a-z]{2}|hing|w|ScamRadar|IzzX|HTML|CSS|JavaScript|ES6|Canvas|API|SVG|FX|Telegram|Detect|Verify|Stay|Safe|APK|PIN|HTTP/i.test(w))return w;return w.replace(/(^|[^a-z])e/gi,function(m,p){return p+(m.slice(-1)==="E"?"Э":"э")}).replace(/[og][‘ʻ]|sh|ch|y[ouae]|[a-z]|’/gi,function(m){var r=KM[m.toLowerCase().replace("ʻ","‘")];if(!r)return m;return m.charAt(0)!==m.charAt(0).toLowerCase()?r.toUpperCase():r})}).join("")}
+var lang="new";try{lang=localStorage.getItem("scamradar-l")||"new"}catch(e){}
+function one(t){var g=t.match(/^(\S+\.[a-z]+) (haqiqiy|soxta)$/);if(g)return g[1]+" "+M[g[2]][lang==="ru"?1:2];var m=t.match(/^([●○] )(.*)$/);if(m)return m[1]+one(m[2]);var a=M[key(t)];if(a)return a[lang==="ru"?1:2];var p=t.indexOf(": ");if(p>0)return one(t.slice(0,p))+": "+one(t.slice(p+2));var e="Email yuboruvchisi soxtalashtirilishi ham mumkin.";if(t.indexOf(e)>0)return t.replace(e,one(e));if(t.slice(-1)==="."&&M[key(t.slice(0,-1))])return one(t.slice(0,-1))+".";return t}
+function tr(t){if(lang==="old")return t;if(lang==="new")return yangi(t);if(lang==="kr")return kril(t);return t.split("\n").map(function(l){var c=l.trim();return c?l.replace(c,function(){return one(c)}):l}).join("\n")}
+function alifbo(n){var el=n.nodeType===1?n:n.parentNode;if(el&&el.closest&&el.closest(".dd"))return;if(n.nodeType===3){if(n.parentNode&&n.parentNode.id==="gout"&&n.nodeValue.length===16)return;if(n.nodeValue!==n._s)n._o=n.nodeValue;n._s=tr(n._o);if(n._s!==n.nodeValue)n.nodeValue=n._s;return}if(n.nodeType!==1||/^(SCRIPT|STYLE)$/.test(n.tagName)||n.id==="lang")return;if(n.placeholder){if(n.placeholder!==n._ps)n._po=n.placeholder;n._ps=tr(n._po);if(n._ps!==n.placeholder)n.placeholder=n._ps}[].forEach.call(n.childNodes,alifbo)}
+var title=document.title;
+function apply(){document.documentElement.lang=lang==="ru"?"ru":lang==="en"?"en":"uz";alifbo(document.body);document.title=tr(title)}
+$("lang").value=lang;$("lang").onchange=function(){lang=this.value;try{localStorage.setItem("scamradar-l",lang)}catch(e){}apply()};apply();
+new MutationObserver(function(list){list.forEach(function(m){if(m.type==="childList")[].forEach.call(m.addedNodes,alifbo);else alifbo(m.target)})}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["placeholder"]});
+</script>
+<script>
+(function(){var c=document.getElementById("rain"),x=c.getContext("2d"),d=[],w=0,G="01<>[]{}#$%&ABCDEF";
+function size(){w=c.width=innerWidth;c.height=innerHeight;d=[];for(var i=0;i<w/20;i++)d.push(Math.random()*c.height/16)}
+function draw(){x.globalCompositeOperation="destination-out";x.fillStyle="rgba(0,0,0,.14)";x.fillRect(0,0,c.width,c.height);x.globalCompositeOperation="source-over";x.fillStyle="#39ff88";x.font="14px monospace";d.forEach(function(y,i){x.fillText(G.charAt(Math.random()*G.length|0),i*20,y*16);d[i]=y*16>c.height&&Math.random()>.97?0:y+1})}
+size();addEventListener("resize",function(){if(innerWidth!==w)size()});
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){for(var f=0;f<20;f++)draw()}else setInterval(function(){if(!document.hidden&&document.documentElement.getAttribute("data-theme")!=="light")draw()},75)})();
+</script>
+<script>
+(function(){var list=[];
+[].forEach.call(document.querySelectorAll("select"),function(sel){
+var w=document.createElement("div"),b=document.createElement("button"),m=document.createElement("div");
+w.className="dd";b.type="button";b.setAttribute("aria-haspopup","listbox");b.setAttribute("aria-expanded","false");m.className="menu";w.appendChild(b);w.appendChild(m);sel.className="hide";sel.parentNode.insertBefore(w,sel.nextSibling);
+function label(o){return sel.id==="lang"?o.text.replace(/^[^:]+: /,""):o.text}
+function sync(){b.textContent=label(sel.options[sel.selectedIndex])}
+function close(){w.classList.remove("open");b.setAttribute("aria-expanded","false")}
+b.onclick=function(){if(w.classList.contains("open")){close();return}list.forEach(function(f){f()});m.innerHTML="";[].forEach.call(sel.options,function(o,i){var x=document.createElement("button");x.type="button";x.textContent=label(o);if(i===sel.selectedIndex)x.className="sel";x.onclick=function(){sel.selectedIndex=i;if(sel.onchange)sel.onchange.call(sel);close();setTimeout(function(){list.forEach(function(f){f.sync()})},0)};m.appendChild(x)});w.classList.add("open");b.setAttribute("aria-expanded","true")};
+close.sync=sync;list.push(close);sync();
+document.addEventListener("click",function(e){if(!w.contains(e.target)&&e.target.isConnected)close()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close()})})})();
+</script>
+</body>
+</html>
